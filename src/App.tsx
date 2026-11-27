@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
-import { heroAnime, rankingAnimes, trendingAnimes } from './data/animes'
+import type { RankingAnime } from './types/anime'
+import { heroAnime, trendingAnimes } from './data/animes'
 import { Header } from './components/Header'
 import { TrendingList } from './components/TrendingList'
 import { RankingList } from './components/RankingList'
@@ -9,12 +10,64 @@ import { Footer } from './components/Footer'
 const CATEGORIES = ['Todos', 'Ação', 'Drama', 'Fantasia']
 
 export default function App() {
-  // Estados de navegação, filtros e favoritos
+  // Estados da listagem principal carregada via fetch
+  const [rankingAnimes, setRankingAnimes] = useState<RankingAnime[]>([])
+  const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [error, setError] = useState<string | null>(null)
+  const [reloadTrigger, setReloadTrigger] = useState<number>(0)
+
+  // Estados de navegação, filtros e favoritos (mantidos da Fase 3)
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('Todos')
   const [favorites, setFavorites] = useState<number[]>([5049])
   const [showOnlyFavorites, setShowOnlyFavorites] = useState(false)
+
+  // Busca os dados externos da listagem principal em public/animes.json
+  useEffect(() => {
+    let isMounted = true
+
+    async function loadRankingAnimes() {
+      try {
+        const response = await fetch('/animes.json')
+
+        if (!response.ok) {
+          throw new Error(`Erro ao carregar dados (status ${response.status})`)
+        }
+
+        const data: RankingAnime[] = await response.json()
+        if (isMounted) {
+          setRankingAnimes(data)
+          setError(null)
+        }
+      } catch (err) {
+        if (isMounted) {
+          const message =
+            err instanceof Error
+              ? err.message
+              : 'Ocorreu um erro inesperado ao buscar os dados.'
+          setError(message)
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    loadRankingAnimes()
+
+    return () => {
+      isMounted = false
+    }
+  }, [reloadTrigger])
+
+  // Tenta buscar os dados novamente em caso de erro
+  function handleRetryFetch() {
+    setIsLoading(true)
+    setError(null)
+    setReloadTrigger((prev) => prev + 1)
+  }
 
   // Adiciona ou remove o anime da lista de favoritos
   function handleToggleFavorite(id: number) {
@@ -38,7 +91,7 @@ export default function App() {
     return matchesCategory && matchesSearch && matchesFavorite
   })
 
-  // Filtra a lista Em Alta por texto buscado e favoritos
+  // Filtra a lista Em Alta (vetor local) por texto buscado e favoritos
   const filteredTrendingAnimes = trendingAnimes.filter((anime) => {
     const matchesSearch =
       normalizedQuery === '' ||
@@ -72,6 +125,9 @@ export default function App() {
         <RankingList
           heroAnime={heroAnime}
           animes={filteredRankingAnimes}
+          isLoading={isLoading}
+          error={error}
+          onRetry={handleRetryFetch}
           categories={CATEGORIES}
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}

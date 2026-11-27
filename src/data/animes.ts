@@ -1,5 +1,6 @@
-import type { TrendingAnime, RankingAnime, HeroAnime } from '../types/anime'
+import type { TrendingAnime, HeroAnime } from '../types/anime'
 
+// Dados locais do banner principal
 export const heroAnime: HeroAnime = {
   id: 5049,
   tag: '★ #1 no Ranking ANIQuim',
@@ -12,6 +13,7 @@ export const heroAnime: HeroAnime = {
   members: '1091 Membros',
 }
 
+// Listagem secundária mantida em vetor local
 export const trendingAnimes: TrendingAnime[] = [
   {
     id: 20237,
@@ -68,67 +70,3 @@ export const trendingAnimes: TrendingAnime[] = [
     score: '7.9',
   },
 ]
-
-export const rankingAnimes: RankingAnime[] = [
-  {
-    id: 5049,
-    position: 1,
-    title: 'Fullmetal Alchemist: Brotherhood',
-    alt: 'Poster do anime Fullmetal Alchemist: Brotherhood',
-    imageUrl: 'https://assets.aniquim.com.br/animes/5049/large.webp',
-    synopsis:
-      'Dois irmãos, Edward e Alphonse Elric, que cresceram aprendendo alquimia, pagam um preço alto ao tentarem a transmutação humana proibida. Para recuperar o que perderam, lançam-se em busca da lendária Pedra Filosofal.',
-    score: '9.4 / 10',
-    category: 'Ação',
-    tags: ['Ação & Fantasia', '64 Eps', 'Dublado & Legendado'],
-  },
-  {
-    id: 14620,
-    position: 2,
-    title: 'Frieren e a Jornada para o Além',
-    alt: 'Poster do anime Frieren e a Jornada para o Além',
-    imageUrl: 'https://assets.aniquim.com.br/animes/14620/large-e7c08d5d82ba.webp',
-    synopsis:
-      'Por dez anos, a maga élfica Frieren viajou ao lado de Himmel, o herói. Após a vitória sobre o Rei Demônio e a separação do grupo, Frieren percebe que mal conhecia seus companheiros e decide refazer a jornada para entender os laços humanos.',
-    score: '9.2 / 10',
-    category: 'Fantasia',
-    tags: ['Fantasia & Drama', '28 Eps', 'Dublado & Legendado'],
-  },
-  {
-    id: 13662,
-    position: 3,
-    title: 'Hunter x Hunter (2011)',
-    alt: 'Poster do anime Hunter x Hunter (2011)',
-    imageUrl: 'https://assets.aniquim.com.br/animes/13662/large-650f5803ef00.webp',
-    synopsis:
-      'Gon Freecss é um garoto de doze anos que mora numa ilha isolada e sempre acreditou que o pai havia morrido. Ao descobrir que ele é um lendário Hunter, Gon parte em busca do pai e de se tornar um Hunter também.',
-    score: '9.3 / 10',
-    category: 'Ação',
-    tags: ['Ação & Aventura', '148 Eps', 'Dublado & Legendado'],
-  },
-  {
-    id: 4331,
-    position: 4,
-    title: 'Diários de uma Apotecária (2ª Temporada)',
-    alt: 'Poster do anime Diários de uma Apotecária (2ª Temporada)',
-    imageUrl: 'https://assets.aniquim.com.br/animes/4331/large-d626fc392287.webp',
-    synopsis:
-      'Maomao está de volta com Gyokuyou para ajudar a consorte em sua segunda gravidez, enquanto amplia sua atuação como detetive-farmacêutica e descobre intrigas mais perigosas no interior do palácio imperial.',
-    score: '9.3 / 10',
-    category: 'Drama',
-    tags: ['Drama & Mistério', '24 Eps', 'Legendado'],
-  },
-  {
-    id: 20317,
-    position: 5,
-    title: 'Diários de uma Apotecária (1ª Temporada)',
-    alt: 'Poster do anime Diários de uma Apotecária (1ª Temporada)',
-    imageUrl: 'https://assets.aniquim.com.br/animes/20317/large-f7be6b08fbfd.webp',
-    synopsis:
-      'A apotecária Maomao foi sequestrada e levada ao harém imperial como serva. Usando seu vasto conhecimento em farmácia e venenos, ela começa a resolver mistérios que ninguém mais consegue decifrar no palácio.',
-    score: '9.2 / 10',
-    category: 'Drama',
-    tags: ['Drama & Romance', '24 Eps', 'Dublado & Legendado'],
-  },
-]
-
