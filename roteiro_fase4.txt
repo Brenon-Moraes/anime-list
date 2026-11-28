@@ -1,0 +1,126 @@
+================================================================================
+ROTEIRO PRONTO PARA GRAVACAO — FASE 4: DADOS EXTERNOS (3 A 5 MINUTOS)
+Projeto: AnimeList
+Branch do Pull Request: fase-4-json
+Autor: Brenon Moraes
+================================================================================
+
+DICA ANTES DE GRAVAR:
+Deixe abertos no VS Code (nesta ordem, da esquerda para a direita):
+1. public/animes.json
+2. src/data/animes.ts
+3. src/App.tsx
+4. src/components/RankingList.tsx
+5. src/App.css
+6. README.md
+
+--------------------------------------------------------------------------------
+PARTE 1: Abertura e Objetivo da Fase 4 (0:00 – 0:40)
+--------------------------------------------------------------------------------
+
+[ACAO NA TELA]
+Deixe o navegador aberto no projeto (http://localhost:5173) em tela cheia.
+
+[LEIA EM VOZ ALTA]
+"Olá, professor! Meu nome é Brenon Moraes e hoje vou apresentar a entrega da
+Fase 4 do projeto AnimeList, referente ao consumo de Dados Externos.
+
+Nesta etapa, mantivemos a nossa listagem secundária 'Em Alta' no vetor local e
+passamos a carregar a listagem principal — o 'Top 5 Mais Assistidos' — a partir
+de uma fonte externa em JSON, utilizando fetch dentro do hook useEffect, com
+tipagem completa em TypeScript e tratamento visual para os estados de
+carregamento e de erro."
+
+
+--------------------------------------------------------------------------------
+PARTE 2: Fonte de Dados (public/animes.json) e Vetor Local (0:40 – 1:25)
+--------------------------------------------------------------------------------
+
+[ACAO NA TELA]
+Mude para o VS Code e mostre o arquivo public/animes.json. Em seguida, clique
+na aba de src/data/animes.ts.
+
+[LEIA EM VOZ ALTA]
+"Começando pela organização dos dados: nós criamos o arquivo public/animes.json
+para servir como a fonte externa da listagem principal, contendo os objetos
+JSON dos animes mais assistidos com dados reais do portal ANIQuim.
+
+Já aqui no arquivo src/data/animes.ts, conforme solicitado na especificação da
+Fase 4, mantivemos apenas o objeto do banner e o vetor local trendingAnimes,
+que alimenta a nossa listagem secundária de destaques da semana."
+
+
+--------------------------------------------------------------------------------
+PARTE 3: Fetch, useEffect e Estados Tipados no App.tsx (1:25 – 2:35)
+--------------------------------------------------------------------------------
+
+[ACAO NA TELA]
+Abra o arquivo src/App.tsx e destaque as linhas 14 a 52 (os estados
+rankingAnimes, isLoading, error, a função fetchRankingAnimes e o useEffect).
+
+[LEIA EM VOZ ALTA]
+"Passando para o src/App.tsx, declaramos três novos estados para controlar o
+ciclo de vida da requisição:
+- Primeiro, o estado rankingAnimes, devidamente tipado com o tipo
+  RankingAnime[];
+- Segundo, o estado booleano isLoading, que inicia como true;
+- E terceiro, o estado error, tipado como string ou null.
+
+Na função assíncrona fetchRankingAnimes, fazemos a requisição com
+fetch('/animes.json'). Verificamos se o status da resposta é válido com
+response.ok; caso contrário, lançamos uma exceção. Quando os dados chegam,
+convertemos o JSON e atualizamos o estado setRankingAnimes.
+
+Se ocorrer qualquer falha, o bloco catch registra a mensagem no estado error, e
+o bloco finally encerra o estado isLoading. Essa função é disparada
+automaticamente na montagem do componente dentro do useEffect com array de
+dependências vazio."
+
+
+--------------------------------------------------------------------------------
+PARTE 4: Interface de Carregando, Erro e Interacoes da Fase 3 (2:35 – 3:45)
+--------------------------------------------------------------------------------
+
+[ACAO NA TELA]
+Abra src/components/RankingList.tsx (mostre os blocos isLoading e error nas
+linhas 62 a 80) e passe brevemente pelo final do src/App.css.
+
+[LEIA EM VOZ ALTA]
+"Aqui no componente RankingList.tsx, recebemos via props tipadas os estados
+isLoading, error e a função onRetry.
+Enquanto isLoading é verdadeiro, exibimos um indicador visual animado com
+spinner CSS e aviso de carregamento. Se houver erro, exibimos um alerta visual
+destacado em vermelho com a descrição do problema e um botão 'Tentar Novamente'
+que refaz a chamada do fetch."
+
+[ACAO NA TELA]
+(Opcional e muito valorizado!) No App.tsx, mude por 5 segundos a linha 30 de
+fetch('/animes.json') para fetch('/erro.json'), salve e mostre no navegador a
+tela de erro aparecendo. Depois volte para fetch('/animes.json'), salve, clique
+em "Tentar Novamente" no navegador e mostre os filtros de categoria e favoritos
+funcionando.
+
+[LEIA EM VOZ ALTA]
+"Como podemos ver aqui no navegador, caso ocorra uma falha na requisição, a
+interface apresenta o estado de erro de forma clara e responsiva. E ao
+restabelecer a fonte e clicar em 'Tentar Novamente', a listagem é carregada e
+todas as interações com useState da Fase 3 — como o filtro por categoria, a
+busca por texto e a marcação de favoritos — continuam funcionando perfeitamente
+em conjunto com os dados externos."
+
+
+--------------------------------------------------------------------------------
+PARTE 5: README.md Atualizado e Encerramento (3:45 – 4:15)
+--------------------------------------------------------------------------------
+
+[ACAO NA TELA]
+Mostre o arquivo README.md aberto no VS Code.
+
+[LEIA EM VOZ ALTA]
+"Por fim, atualizamos o arquivo README.md na raiz do projeto documentando as
+instruções de execução com npm install e npm run dev, além da descrição
+detalhada da fonte de dados externa e local.
+
+O código já está na branch fase-4-json com o Pull Request aberto no GitHub.
+Muito obrigado pela atenção!"
+================================================================================

@@ -1,0 +1,155 @@
+================================================================================
+ROTEIRO PRONTO PARA GRAVACAO — FASE 3 (ATE 5 MINUTOS)
+Projeto: AnimeList
+Autor: Brenon Moraes
+================================================================================
+
+DICA ANTES DE GRAVAR:
+Deixe abertos no VS Code (nesta ordem, da esquerda para a direita):
+1. src/types/anime.ts
+2. src/data/animes.ts
+3. src/components/TrendingCard.tsx
+4. src/components/TrendingList.tsx
+5. src/components/RankingCard.tsx
+6. src/components/RankingList.tsx
+7. src/App.tsx
+
+--------------------------------------------------------------------------------
+PARTE 1: Abertura e Objetivo da Fase 3 (0:00 – 0:40)
+--------------------------------------------------------------------------------
+
+[ACAO NA TELA]
+Deixe o navegador aberto no projeto (http://localhost:5173) em tela cheia.
+
+[LEIA EM VOZ ALTA]
+"Olá, professor! Meu nome é Brenon Moraes e hoje vou apresentar a entrega da
+Fase 3 do projeto AnimeList, focada em Componentes, Dados e Estado.
+
+Na Fase 2, toda a nossa interface estava concentrada em um único arquivo
+estático com quase 500 linhas. Agora, nesta Fase 3, nós refatoramos
+completamente a arquitetura do projeto: extraímos a interface em componentes
+reutilizáveis, estruturamos as duas listagens em vetores de objetos tipados
+com TypeScript, renderizamos tudo dinamicamente com .map() e adicionamos
+interações visuais em tempo real usando useState."
+
+
+--------------------------------------------------------------------------------
+PARTE 2: Demonstracao das Interacoes com useState no Navegador (0:40 – 1:45)
+--------------------------------------------------------------------------------
+
+[ACAO NA TELA]
+No navegador, clique nos botões de filtro de categoria ("Ação", "Drama",
+"Fantasia" e depois volte para "Todos").
+
+[LEIA EM VOZ ALTA]
+"Vou começar demonstrando na prática as interações visuais construídas com
+useState.
+
+Primeiro, aqui na seção do Top 5 Mais Assistidos, implementamos um filtro por
+gênero. Ao clicar em 'Ação', 'Drama' ou 'Fantasia', o botão selecionado recebe
+destaque visual e a listagem é filtrada instantaneamente."
+
+[ACAO NA TELA]
+Clique no botão de coração (Favoritar) de 2 ou 3 animes (tanto no Top 5 quanto
+no Em Alta). Depois, clique no botão "Favoritos" lá no cabeçalho do topo para
+filtrar, e clique nele novamente para mostrar todos.
+
+[LEIA EM VOZ ALTA]
+"A segunda interação é o sistema de Favoritos. Em qualquer card — seja na lista
+Em Alta, no Top 5 ou no Banner Principal —, o usuário pode clicar para
+favoritar o anime. Quando fazemos isso, o botão muda visualmente para
+preenchido, a borda do card ganha destaque e o contador de favoritos lá no
+cabeçalho atualiza na hora.
+
+Além disso, clicando no botão de Favoritos no topo, a página filtra as duas
+listagens para exibir apenas os animes que o usuário salvou."
+
+[ACAO NA TELA]
+Digite "Apotecária" na barra de busca do cabeçalho, mostre as duas listas
+filtrando ao mesmo tempo, e depois apague o texto.
+
+[LEIA EM VOZ ALTA]
+"E também temos a busca em tempo real no cabeçalho, que filtra simultaneamente
+os animes das duas listagens conforme o usuário digita."
+
+
+--------------------------------------------------------------------------------
+PARTE 3: Tipagem (type) e Vetores de Objetos (1:45 – 2:35)
+--------------------------------------------------------------------------------
+
+[ACAO NA TELA]
+Mude para o VS Code e abra o arquivo src/types/anime.ts.
+
+[LEIA EM VOZ ALTA]
+"Passando agora para o código no VS Code, começamos pela tipagem em
+src/types/anime.ts.
+
+Aqui declaramos o type específico para os itens de cada listagem: temos o
+TrendingAnime para os itens da seção Em Alta, o RankingAnime para os itens do
+Top 5 Mais Assistidos, e o HeroAnime para o banner principal."
+
+[ACAO NA TELA]
+Abra o arquivo src/data/animes.ts e role devagar mostrando os dois vetores
+(trendingAnimes e rankingAnimes).
+
+[LEIA EM VOZ ALTA]
+"Em seguida, no arquivo src/data/animes.ts, transformamos todo aquele conteúdo
+que antes era estático em dois vetores de objetos tipados: o vetor
+trendingAnimes, com os 6 destaques da semana, e o vetor rankingAnimes, com os
+5 animes mais assistidos."
+
+
+--------------------------------------------------------------------------------
+PARTE 4: Componentes, Props Tipadas, .map() e key (2:35 – 3:40)
+--------------------------------------------------------------------------------
+
+[ACAO NA TELA]
+Mostre a pasta src/components/ aberta na barra lateral do VS Code. Abra
+src/components/TrendingCard.tsx e depois src/components/TrendingList.tsx.
+
+[LEIA EM VOZ ALTA]
+"Para organizar a interface, criamos a pasta src/components/ e dividimos a
+página em 7 componentes com responsabilidades claras: Header, HeroBanner,
+TrendingCard, TrendingList, RankingCard, RankingList e Footer.
+
+Todos os componentes que recebem dados possuem suas props rigorosamente
+tipadas. Aqui no TrendingCard.tsx, por exemplo, declaramos o type
+TrendingCardProps, recebendo o objeto do anime, se ele está favoritado e a
+função de clique.
+
+E aqui no TrendingList.tsx, nós percorremos o vetor de animes utilizando o
+método .map(), renderizando um TrendingCard para cada item e passando o
+anime.id na propriedade key."
+
+[ACAO NA TELA]
+Abra src/components/RankingCard.tsx e depois src/components/RankingList.tsx
+(aponte com o mouse para o .map() na linha 70).
+
+[LEIA EM VOZ ALTA]
+"Da mesma forma, na segunda listagem, temos o RankingCard.tsx para representar
+cada posição do Top 5, e o RankingList.tsx, que renderiza os botões de filtro
+e utiliza o .map() com key={anime.id} para gerar toda a lista dinamicamente."
+
+
+--------------------------------------------------------------------------------
+PARTE 5: Organizacao do App.tsx e Encerramento (3:40 – 4:25)
+--------------------------------------------------------------------------------
+
+[ACAO NA TELA]
+Abra o arquivo src/App.tsx e mostre ele do início ao fim.
+
+[LEIA EM VOZ ALTA]
+"Por fim, aqui está o nosso App.tsx totalmente limpo e enxuto.
+
+Ele saiu de quase 500 linhas na fase anterior para cerca de 85 linhas. Agora a
+responsabilidade dele é exclusivamente guardar os estados da aplicação com
+useState, aplicar a lógica de filtragem das listas e compor a página chamando
+o Header, TrendingList, RankingList e Footer, repassando os dados e funções
+via props.
+
+Todo o código já está validado sem erros de TypeScript e publicado no GitHub
+na branch fase_3.
+
+Muito obrigado pela atenção e até a próxima!"
+================================================================================
+
